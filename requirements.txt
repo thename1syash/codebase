@@ -20,7 +20,7 @@ pathspec>=0.11.1
 
 # Web Interface (Optional)
 streamlit>=1.22.0
-flask>=2.3.0
+flask>=2.3.0`
 
 # Reporting
 markdown>=3.4.3

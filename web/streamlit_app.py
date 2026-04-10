@@ -32,47 +32,214 @@ except ImportError:
 
 # Page config
 st.set_page_config(
-    page_title="Codebase Archaeologist",
+    page_title="Codebase Archaeologist - AI Code Analysis",
     page_icon="🏛️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS
+# Custom CSS with modern design
 st.markdown("""
 <style>
+    /* Main color scheme */
+    :root {
+        --primary: #1e3a8a;
+        --secondary: #0f766e;
+        --accent: #f59e0b;
+        --danger: #dc2626;
+        --success: #16a34a;
+        --warning: #eab308;
+    }
+    
+    /* Remove default padding */
+    .block-container {
+        padding-top: 1.5rem;
+    }
+    
+    /* Main header styling */
     .main-header {
-        font-size: 2.5rem;
-        color: #2E86AB;
-        font-weight: bold;
-        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+        color: white;
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 0.5rem;
+        padding: 2rem;
+        border-radius: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        letter-spacing: -0.5px;
     }
+    
+    .tagline {
+        color: #64748b;
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin: 0.5rem 0 1.5rem 0;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Metric cards */
     .metric-card {
-        background-color: #f0f2f6;
-        padding: 1rem;
-        border-radius: 0.5rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        padding: 1.5rem;
+        border-radius: 0.75rem;
         margin: 0.5rem 0;
+        border-left: 4px solid #0f766e;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
+    
+    /* Status boxes */
     .success-box {
-        background-color: #d4edda;
-        border: 1px solid #c3e6cb;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        color: #155724;
+        background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);
+        border: 1px solid #86efac;
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        color: #166534;
+        font-weight: 500;
     }
+    
     .warning-box {
-        background-color: #fff3cd;
-        border: 1px solid #ffeaa7;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        color: #856404;
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 1px solid #fcd34d;
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        color: #92400e;
+        font-weight: 500;
     }
+    
     .error-box {
-        background-color: #f8d7da;
-        border: 1px solid #f5c6cb;
-        padding: 1rem;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        border: 1px solid #fca5a5;
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        color: #991b1b;
+        font-weight: 500;
+    }
+    
+    /* Sidebar styling - DARK BACKGROUND */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    }
+    
+    /* Sidebar text - HIGH CONTRAST WHITE */
+    [data-testid="stSidebar"] * {
+        color: #ffffff;
+    }
+    
+    [data-testid="stSidebar"] label {
+        color: #e2e8f0;
+        font-weight: 600;
+    }
+    
+    [data-testid="stSidebar"] .stMarkdown {
+        color: #ffffff;
+    }
+    
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] h4 {
+        color: #ffffff;
+    }
+    
+    [data-testid="stSidebar"] p {
+        color: #cbd5e1;
+    }
+    
+    /* Input fields in sidebar */
+    [data-testid="stSidebar"] .stTextInput input {
+        background-color: #1e293b;
+        color: #ffffff;
+        border: 1px solid #475569;
+    }
+    
+    [data-testid="stSidebar"] .stSlider {
+        color: #ffffff;
+    }
+    
+    [data-testid="stSidebar"] .stRadio label {
+        color: #e2e8f0;
+    }
+    
+    [data-testid="stSidebar"] .stCaption {
+        color: #cbd5e1;
+    }
+    
+    /* Button styling */
+    .stButton > button {
+        background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+        color: white;
+        font-weight: 600;
+        border: none;
         border-radius: 0.5rem;
-        color: #721c24;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    /* Tab styling */
+    .stTabs [data-baseweb="tab-list"] button {
+        font-weight: 600;
+        color: #64748b;
+    }
+    
+    .stTabs [aria-selected="true"] {
+        color: #0f766e;
+        border-bottom: 3px solid #0f766e;
+    }
+    
+    /* Feature boxes */
+    .feature-box {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        color: #1e293b;
+    }
+    
+    .feature-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        border-color: #0f766e;
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Expander styling */
+    .streamlit-expanderHeader {
+        background-color: #f1f5f9;
+        border-radius: 0.5rem;
+        color: #1e293b;
+    }
+    
+    /* Code block styling */
+    .stCodeBlock {
+        border-radius: 0.5rem;
+        background: #1e293b;
+    }
+    
+    /* Section divider */
+    .divider {
+        border: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+        margin: 2rem 0;
+    }
+    
+    /* Info box */
+    .info-box {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border-left: 4px solid #0284c7;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        color: #0c4a6e;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -80,54 +247,71 @@ st.markdown("""
 def main():
     """Main application"""
     
-    # Header
-    st.markdown('<p class="main-header">🏛️ Codebase Archaeologist</p>', unsafe_allow_html=True)
-    st.markdown("**AI-Powered Legacy Code Analysis & Documentation System**")
-    st.markdown("---")
+    # Header with gradient
+    col1, col2 = st.columns([1, 3])
+    with col1:
+        st.markdown('<div style="font-size: 3.5rem; margin-top: 0.5rem;">🏛️</div>', unsafe_allow_html=True)
+    with col2:
+        st.markdown('<p class="main-header">Codebase Archaeologist</p>', unsafe_allow_html=True)
+        st.markdown('<p class="tagline">🔬 AI-Powered Code Analysis & Documentation Engine</p>', unsafe_allow_html=True)
+    
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
     
     # Sidebar
     with st.sidebar:
-        st.header("⚙️ Configuration")
+        st.markdown("### ⚙️ Configuration Center")
+        st.markdown("---")
         
         analysis_type = st.radio(
-            "Analysis Source:",
-            ["Local Directory", "GitHub Repository"]
+            "📍 Analysis Source:",
+            ["Local Directory", "GitHub Repository"],
+            help="Choose where to analyze code from"
         )
         
         if analysis_type == "Local Directory":
             path = st.text_input(
-                "Enter local path:",
+                "📂 Local Path:",
                 placeholder="/path/to/your/codebase",
                 help="Absolute path to your local codebase"
             )
         else:
             path = st.text_input(
-                "Enter GitHub URL:",
+                "🔗 GitHub URL:",
                 placeholder="https://github.com/username/repo.git",
                 help="GitHub repository URL"
             )
         
         st.markdown("---")
         
-        st.subheader("Analysis Options")
+        st.markdown("### 🎯 Analysis Parameters")
         
         max_complexity = st.slider(
-            "Max Complexity Threshold:",
+            "🔴 Complexity Threshold:",
             min_value=5,
             max_value=20,
             value=10,
-            help="Flag functions with complexity above this value"
+            help="Functions with complexity above this are flagged"
         )
         
         max_function_length = st.slider(
-            "Max Function Length:",
+            "📏 Max Function Length:",
             min_value=30,
             max_value=100,
             value=50,
-            help="Flag functions longer than this"
+            help="Functions longer than this trigger a code smell"
         )
         
-        analyze_button = st.button("🚀 Analyze Codebase", type="primary", use_container_width=True)
+        st.markdown("---")
+        
+        analyze_button = st.button(
+            "🚀 Analyze Codebase", 
+            type="primary", 
+            use_container_width=True,
+            key="analyze_btn"
+        )
+        
+        st.markdown("---")
+        st.caption("💡 **Tip:** Adjust parameters above before clicking Analyze")
     
     # Main content
     if analyze_button:
@@ -188,45 +372,145 @@ def main():
 
 def display_welcome():
     """Display welcome screen"""
-    st.info("👈 Configure analysis options in the sidebar and click **Analyze Codebase** to start")
+    
+    # Welcome banner
+    st.markdown("""
+    <div class="info-box">
+        <h2>👋 Welcome to Codebase Archaeologist!</h2>
+        <p>Your AI-powered companion for understanding, analyzing, and improving legacy codebases.</p>
+    </div>
+    """, unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("### 🔍 Static Analysis")
-        st.write("Parse code structure using AST")
-        st.write("- Extract functions & classes")
-        st.write("- Analyze imports")
-        st.write("- Calculate metrics")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">🔍</div>
+            <h3>Static Analysis</h3>
+            <p><strong>Deep Code Inspection</strong></p>
+            <ul style="font-size: 0.9rem; margin: 1rem 0;">
+                <li>✅ AST Parsing</li>
+                <li>✅ Structure Extraction</li>
+                <li>✅ Import Mapping</li>
+                <li>✅ Metric Calculation</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
     
     with col2:
-        st.markdown("### 🧠 AI Insights")
-        st.write("Generate explanations")
-        st.write("- Function summaries")
-        st.write("- Class descriptions")
-        st.write("- Purpose inference")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Insights</h3>
+            <p><strong>Intelligent Explanations</strong></p>
+            <ul style="font-size: 0.9rem; margin: 1rem 0;">
+                <li>✅ Auto Summarization</li>
+                <li>✅ Function Analysis</li>
+                <li>✅ Code Purpose Detection</li>
+                <li>✅ Pattern Recognition</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
     
     with col3:
-        st.markdown("### 📊 Quality Metrics")
-        st.write("Detect code issues")
-        st.write("- Complexity analysis")
-        st.write("- Code smells")
-        st.write("- Dependencies")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">📊</div>
+            <h3>Quality Metrics</h3>
+            <p><strong>Comprehensive Reports</strong></p>
+            <ul style="font-size: 0.9rem; margin: 1rem 0;">
+                <li>✅ Complexity Analysis</li>
+                <li>✅ Code Smell Detection</li>
+                <li>✅ Dependency Graphs</li>
+                <li>✅ Quality Scoring</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
     
-    st.markdown("---")
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
     
-    st.markdown("### 📚 Quick Start")
-    st.code("""
-# Analyze local directory
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        ### 🚀 Get Started in 3 Steps
+        
+        **Step 1️⃣ - Choose Source**
+        - Local Directory: Analyze code on your machine
+        - GitHub Repository: Analyze remote repositories
+        
+        **Step 2️⃣ - Configure Options**
+        - Set complexity thresholds
+        - Adjust detection parameters
+        
+        **Step 3️⃣ - Launch Analysis**
+        - Click "Analyze Codebase"
+        - Wait for results
+        - Explore visualizations
+        """)
+    
+    with col2:
+        st.markdown("""
+        ### 💡 Key Features
+        
+        **📈 Visualizations**
+        - Interactive complexity charts
+        - Dependency network graphs
+        - Metrics dashboards
+        
+        **📄 Export Options**
+        - JSON, HTML, Markdown
+        - Summary reports
+        - Detailed analysis
+        
+        **🔗 Smart Dependencies**
+        - Circular detection
+        - Isolation analysis
+        - Impact mapping
+        """)
+    
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
+    
+    # Quick start code
+    st.markdown("### 📚 Quick Examples")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("**Analyze Local Repository**")
+        st.code("""
+# In sidebar:
 1. Select "Local Directory"
-2. Enter path: /path/to/your/project
-3. Click "Analyze Codebase"
-
-# Analyze GitHub repository
+2. Enter: /path/to/your/project
+3. Adjust thresholds if needed
+4. Click "🚀 Analyze Codebase"
+        """, language="bash")
+    
+    with col2:
+        st.markdown("**Analyze GitHub Repository**")
+        st.code("""
+# In sidebar:
 1. Select "GitHub Repository"
-2. Enter URL: https://github.com/user/repo.git
-3. Click "Analyze Codebase"
-    """)
+2. Enter: https://github.com/user/repo.git
+3. Adjust thresholds if needed
+4. Click "🚀 Analyze Codebase"
+        """, language="bash")
+    
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
+    
+    # Stats footer
+    st.markdown("""
+    <div style="text-align: center; padding: 2rem; color: #64748b;">
+        <p style="font-size: 0.9rem;">
+            <strong>🏛️ Codebase Archaeologist v1.0</strong> | 
+            AI-Powered Code Analysis System
+        </p>
+        <p style="font-size: 0.85rem;">
+            👈 <strong>Start by configuring your analysis in the left sidebar</strong> 👈
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 def display_results(results: dict):
     """Display analysis results"""
@@ -234,19 +518,24 @@ def display_results(results: dict):
     summary = results.get('summary', {})
     metadata = results.get('metadata', {})
     
-    # Success message
-    st.success(f"✅ Analysis completed in {metadata.get('analysis_time_seconds', 0):.2f}s")
+    # Success message with stats
+    analysis_time = metadata.get('analysis_time_seconds', 0)
+    total_files = metadata.get('total_files', 0)
     
-    # Tabs - Added Visualizations tab
+    st.success(f"✅ Analysis complete! Processed {total_files} files in {analysis_time:.2f}s")
+    
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
+    
+    # Tabs with better styling
     tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-        "📊 Overview", "📈 Visualizations", "📁 Files", "🔗 Dependencies", "🔍 Code Smells", "💾 Export"
+        "📊 Dashboard", "📈 Visualizations", "📁 Files", "🔗 Dependencies", "🔍 Smells", "💾 Export"
     ])
     
-    # Tab 1: Overview
+    # Tab 1: Dashboard Overview
     with tab1:
         display_overview(summary, metadata)
     
-    # Tab 2: Visualizations (in-memory charts)
+    # Tab 2: Visualizations
     with tab2:
         display_visualizations(results)
     
@@ -655,67 +944,133 @@ def display_file_analysis_charts(files: list):
 def display_overview(summary: dict, metadata: dict):
     """Display overview tab"""
     
-    st.header("📊 Repository Overview")
+    st.markdown("""
+    <h1 style="color: #1e3a8a; border-bottom: 3px solid #0f766e; padding-bottom: 1rem;">
+        📊 Repository Overview
+    </h1>
+    """, unsafe_allow_html=True)
     
-    # Metrics
+    # Key metrics
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
-        st.metric("Total Files", metadata.get('total_files', 0))
+        st.metric(
+            "📂 Files",
+            metadata.get('total_files', 0),
+            help="Total files analyzed"
+        )
     with col2:
-        st.metric("Total Functions", summary.get('total_functions', 0))
+        st.metric(
+            "⚙️ Functions",
+            summary.get('total_functions', 0),
+            help="Total functions found"
+        )
     with col3:
-        st.metric("Total Classes", summary.get('total_classes', 0))
+        st.metric(
+            "🏛️ Classes",
+            summary.get('total_classes', 0),
+            help="Total classes found"
+        )
     with col4:
-        st.metric("Lines of Code", f"{summary.get('total_lines_of_code', 0):,}")
+        st.metric(
+            "📝 Lines of Code",
+            f"{summary.get('total_lines_of_code', 0):,}",
+            help="Total lines of code"
+        )
     
-    st.markdown("---")
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
     
-    # Quality metrics
+    # Quality metrics with colors
+    st.markdown("### 📈 Code Quality Metrics")
+    
     col1, col2, col3 = st.columns(3)
     
     with col1:
         complexity = summary.get('average_complexity', 0)
-        delta_color = "normal" if complexity <= 10 else "inverse"
+        if complexity <= 5:
+            complexity_status = "🟢 Excellent"
+            color = "green"
+        elif complexity <= 10:
+            complexity_status = "🟡 Good"
+            color = "orange"
+        else:
+            complexity_status = "🔴 High"
+            color = "red"
+        
         st.metric(
-            "Avg Complexity",
+            "Cyclomatic Complexity",
             f"{complexity:.2f}",
-            delta="Good" if complexity <= 5 else "High" if complexity > 10 else "Moderate",
-            delta_color=delta_color
+            delta=complexity_status,
+            delta_color="normal"
         )
     
     with col2:
         mi = summary.get('average_maintainability', 0)
         rank = "A" if mi >= 20 else "B" if mi >= 10 else "C"
+        if mi >= 20:
+            mi_status = "🟢 Maintainable"
+        elif mi >= 10:
+            mi_status = "🟡 Moderate"
+        else:
+            mi_status = "🔴 Poor"
+        
         st.metric(
-            "Maintainability",
-            f"{mi:.1f} ({rank})",
-            delta="Good" if mi >= 20 else "Poor" if mi < 10 else "Moderate"
+            f"Maintainability Index (Rank {rank})",
+            f"{mi:.1f}",
+            delta=mi_status,
+            delta_color="normal"
         )
     
     with col3:
         smells = summary.get('total_code_smells', 0)
+        if smells < 10:
+            smell_status = "🟢 Few"
+        elif smells < 30:
+            smell_status = "🟡 Some"
+        else:
+            smell_status = "🔴 Many"
+        
         st.metric(
-            "Code Smells",
+            "Code Smells Detected",
             smells,
-            delta="Few issues" if smells < 10 else "Many issues"
+            delta=smell_status,
+            delta_color="inverse"
         )
     
-    st.markdown("---")
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
     
     # Most complex files
-    st.subheader("⚠️ Most Complex Files")
+    st.markdown("### ⚠️ Most Complex Files")
     complex_files = summary.get('most_complex_files', [])
     
     if complex_files:
-        for i, file_info in enumerate(complex_files, 1):
+        complexity_data = []
+        for i, file_info in enumerate(complex_files[:10], 1):
             filename = Path(file_info['file']).name
             complexity = file_info['complexity']
             
-            color = "🟢" if complexity <= 5 else "🟡" if complexity <= 10 else "🔴"
-            st.write(f"{i}. {color} **{filename}** - Complexity: {complexity:.2f}")
+            if complexity <= 5:
+                icon = "🟢"
+            elif complexity <= 10:
+                icon = "🟡"
+            else:
+                icon = "🔴"
+            
+            complexity_data.append({
+                "Rank": i,
+                "File": filename,
+                "Complexity": f"{complexity:.2f}",
+                "Status": icon
+            })
+        
+        if HAS_PANDAS:
+            df = pd.DataFrame(complexity_data)
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            for item in complexity_data:
+                st.write(f"{item['Status']} **{item['File']}** - {item['Complexity']}")
     else:
-        st.info("No complex files detected")
+        st.success("✅ No overly complex files detected!")
 
 def display_files(files: list):
     """Display files tab"""
@@ -911,37 +1266,61 @@ def display_code_smells(files: list):
 def display_export(results: dict):
     """Display export tab"""
     
-    st.header("💾 Export Results")
+    st.markdown("""
+    <h1 style="color: #1e3a8a; border-bottom: 3px solid #0f766e; padding-bottom: 1rem;">
+        💾 Export Analysis Results
+    </h1>
+    """, unsafe_allow_html=True)
     
-    st.write("Download analysis results in various formats:")
+    st.markdown("Download your analysis results in various formats:")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        # JSON export
-        st.subheader("📄 JSON Format")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">📄</div>
+            <h4>JSON Export</h4>
+            <p>Complete analysis data in JSON format</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
         json_str = json.dumps(results, indent=2, default=str)
         st.download_button(
             label="⬇️ Download JSON",
             data=json_str,
             file_name="analysis_results.json",
-            mime="application/json"
+            mime="application/json",
+            use_container_width=True
         )
     
     with col2:
-        # Summary export
-        st.subheader("📊 Summary Report")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">📊</div>
+            <h4>Summary Report</h4>
+            <p>Human-readable summary in text format</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
         summary_text = generate_summary_text(results)
         st.download_button(
             label="⬇️ Download Summary",
             data=summary_text,
             file_name="analysis_summary.txt",
-            mime="text/plain"
+            mime="text/plain",
+            use_container_width=True
         )
     
     with col3:
-        # HTML export
-        st.subheader("🌐 HTML Report")
+        st.markdown("""
+        <div class="feature-box">
+            <div class="feature-icon">🌐</div>
+            <h4>HTML Report</h4>
+            <p>Interactive HTML report</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
         try:
             from src.reporting.html_generator import HTMLGenerator
             import tempfile
@@ -958,21 +1337,22 @@ def display_export(results: dict):
                         label="⬇️ Download HTML",
                         data=html_content,
                         file_name="analysis_report.html",
-                        mime="text/html"
+                        mime="text/html",
+                        use_container_width=True
                     )
         except Exception as e:
             st.error(f"Could not generate HTML: {e}")
     
-    st.markdown("---")
+    st.markdown('<hr class="divider">', unsafe_allow_html=True)
     
-    # Info about in-memory operation
-    st.success("""
-    ✨ **In-Memory Analysis Mode**
-    
-    All analysis results and visualizations are generated in-memory. 
-    Nothing is saved to your disk unless you download the reports above.
-    When you close this dashboard, all data will be cleared.
-    """)
+    # Info about analysis
+    st.markdown("""
+    <div class="info-box">
+        <h3>✨ Analysis Summary</h3>
+        <p><strong>All analysis is performed in-memory</strong> - no data is permanently stored unless you download the reports above.</p>
+        <p>When you close this dashboard, all analysis data will be cleared from memory.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 def generate_summary_text(results: dict) -> str:
     """Generate plain text summary"""
